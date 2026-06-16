@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleepcall buat Zaza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Dancing+Script:wght@600&family=Fredoka:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; overflow-x: hidden; }
+        
+        .cute-font { 
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 500;
+            color: #ec4899;
+            letter-spacing: 0.02em;
+        }
+        
+        .clean-text { 
+            font-family: 'Quicksand', sans-serif;
+            color: #db2777;
+        }
+        
+        .meme-font { font-family: 'Impact', sans-serif; letter-spacing: 2px; -webkit-text-stroke: 1px black; text-shadow: 2px 2px 0px rgba(0,0,0,0.3); }
+        .gradient-bg { background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%); }
+        .message-bg { background-image: url('https://i.pinimg.com/736x/9a/21/3b/9a213b3e72e50182b0e784355c7e1cd2.jpg'); background-size: cover; background-position: center; }
+        .falling-img { position: fixed; top: -100px; width: 50px; animation: fall 4s linear forwards; pointer-events: none; z-index: 5; }
+        @keyframes fall { to { transform: translateY(100vh); } }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+
+    <div id="rainContainer" class="fixed inset-0 pointer-events-none"></div>
+
+    <div id="envelopeStage" class="max-w-sm w-full bg-white rounded-3xl shadow-2xl border-4 border-pink-100 p-8 text-center relative z-20">
+        <h2 class="cute-font text-3xl mb-6">BUKA DULU AMPLOPNYA!</h2>
+        <div class="cursor-pointer text-8xl hover:scale-110 transition-transform mb-6" onclick="openEnvelope()">
+            💌
+        </div>
+        <p class="clean-text font-semibold text-lg tracking-wide">Klik amplopnya ya Zaza!</p>
+    </div>
+
+    <div id="puzzleStage" class="hidden max-w-sm w-full bg-white rounded-3xl shadow-2xl border-4 border-pink-100 p-8 text-center relative z-20">
+        <h2 class="cute-font text-2xl mb-4">SAMAIN WARNANYA!</h2>
+        <p class="mb-6 font-bold text-gray-600">Klik kotak biar warnanya pink semua</p>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div id="p1" onclick="toggleColor(1)" class="h-20 bg-blue-200 rounded-xl cursor-pointer border-2 border-white"></div>
+            <div id="p2" onclick="toggleColor(2)" class="h-20 bg-yellow-200 rounded-xl cursor-pointer border-2 border-white"></div>
+            <div id="p3" onclick="toggleColor(3)" class="h-20 bg-green-200 rounded-xl cursor-pointer border-2 border-white"></div>
+            <div id="p4" onclick="toggleColor(4)" class="h-20 bg-purple-200 rounded-xl cursor-pointer border-2 border-white"></div>
+        </div>
+    </div>
+
+    <div id="card" class="hidden max-w-sm w-full bg-white rounded-3xl shadow-2xl border-4 border-pink-100 p-8 text-center relative overflow-hidden z-20">
+        <div class="absolute top-0 left-0 w-full h-3 bg-pink-300"></div>
+        <div id="content">
+            <div class="text-pink-500 text-5xl mb-4">🐣</div>
+            <h1 class="meme-font text-4xl text-white mb-2 font-bold uppercase">SELIPKAL YOKKK</h1>
+            <div class="mb-6">
+                <img src="https://i.pinimg.com/736x/88/18/14/881814196550a91324389be6cbd853c5.jpg" alt="Cute image" class="w-full rounded-2xl shadow-md border-4 border-pink-50">
+            </div>
+            <p class="text-pink-400 text-xs mb-6 uppercase tracking-widest font-bold">ONLEHH FOR ZAZAAA NIH😏</p>
+            <div class="message-bg rounded-2xl p-6 mb-8 border border-pink-100 relative overflow-hidden">
+                <div class="absolute inset-0 bg-white/80"></div>
+                <p class="text-gray-700 leading-relaxed font-bold text-lg relative z-10" id="message">
+                    WOEYY ZAAZAA malem ini mau nggakkkkkkkk selip kal heheheheh sekali2 🐣
+                </p>
+            </div>
+            <div id="btnContainer" class="relative w-full h-32 flex items-center justify-center gap-8">
+                <button id="mauBtn" class="z-20 text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-105 transition-all bg-[url('https://i.pinimg.com/736x/dd/c0/b4/ddc0b40ccef5ec2c14287991440b47eb.jpg')] bg-cover bg-center border-2 border-white">
+                    MAUUUU
+                </button>
+                <button id="gakBtn" class="z-10 text-white font-bold py-3 px-6 rounded-full shadow-sm transition-all whitespace-nowrap bg-[url('https://i.pinimg.com/736x/24/d7/7c/24d77c4a8fe232eb369b6c85dec92ec4.jpg')] bg-cover bg-center border-2 border-white">
+                    NGGAK MW
+                </button>
+            </div>
+        </div>
+        <div id="successState" class="hidden flex-col items-center justify-center py-10">
+            <div class="text-6xl mb-4">🥳</div>
+            <h2 class="text-2xl font-bold text-pink-600 text-center px-4 leading-tight">YESSS AHHAHAHA AKHIRNYA DITERIMAA! DITUNGGU MALEMM YAA ZAAZAA LUCUUU</h2>
+            <div class="mt-6 w-full px-4"><img src="https://i.pinimg.com/736x/a4/ed/e8/a4ede8bb281e3134495ec263ce8e541e.jpg" class="w-full rounded-2xl shadow-lg border-4 border-white"></div>
+        </div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            document.getElementById('envelopeStage').classList.add('hidden');
+            document.getElementById('puzzleStage').classList.remove('hidden');
+        }
+
+        const colors = ['bg-blue-200', 'bg-yellow-200', 'bg-green-200', 'bg-purple-200', 'bg-pink-300'];
+        function toggleColor(id) {
+            const el = document.getElementById('p' + id);
+            let currentColorIndex = colors.indexOf(el.className.split(' ').find(c => c.startsWith('bg-')));
+            let nextIndex = (currentColorIndex + 1) % colors.length;
+            el.className = el.className.replace(/bg-\S+/, colors[nextIndex]);
+            
+            checkPuzzleSuccess();
+        }
+
+        function checkPuzzleSuccess() {
+            const boxes = [1, 2, 3, 4].map(i => document.getElementById('p' + i).className);
+            if (boxes.every(c => c.includes('bg-pink-300'))) {
+                document.getElementById('puzzleStage').classList.add('hidden');
+                document.getElementById('card').classList.remove('hidden');
+            }
+        }
+
+        const mauBtn = document.getElementById('mauBtn');
+        const gakBtn = document.getElementById('gakBtn');
+        const btnContainer = document.getElementById('btnContainer');
+        const content = document.getElementById('content');
+        const successState = document.getElementById('successState');
+        const rainContainer = document.getElementById('rainContainer');
+
+        mauBtn.addEventListener('click', () => {
+            content.classList.add('hidden');
+            successState.classList.remove('hidden');
+            successState.classList.add('flex');
+            startRain();
+        });
+
+        function startRain() {
+            setInterval(() => {
+                const img = document.createElement('img');
+                img.src = 'https://i.pinimg.com/736x/eb/4c/ed/eb4cedb6bb052f2303c04011add0885e.jpg';
+                img.className = 'falling-img';
+                img.style.left = Math.random() * 100 + 'vw';
+                rainContainer.appendChild(img);
+                setTimeout(() => img.remove(), 4000);
+            }, 300);
+        }
+
+        gakBtn.addEventListener('mouseover', () => {
+            const containerRect = btnContainer.getBoundingClientRect();
+            const mauRect = mauBtn.getBoundingClientRect();
+            if (gakBtn.style.position !== 'absolute') gakBtn.style.position = 'absolute';
+            
+            let randomX, randomY, overlapping = true, attempts = 0;
+            while(overlapping && attempts < 100) {
+                randomX = Math.random() * (containerRect.width - 100);
+                randomY = Math.random() * (containerRect.height - 50);
+                
+                const gakLeft = containerRect.left + randomX;
+                const gakTop = containerRect.top + randomY;
+                
+                if (Math.abs(gakLeft - mauRect.left) > 100 || Math.abs(gakTop - mauRect.top) > 50) {
+                    overlapping = false;
+                }
+                attempts++;
+            }
+            gakBtn.style.left = `${randomX}px`;
+            gakBtn.style.top = `${randomY}px`;
+        });
+    </script>
+</body>
+</html>
